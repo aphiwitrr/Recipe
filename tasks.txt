@@ -1,0 +1,246 @@
+# Project Summary — Recipe Web App (Quasar + Firebase)
+
+## ชื่อโปรเจกต์
+
+Recipe System
+
+ระบบจัดเก็บสูตรต่าง ๆ เช่น
+
+* สูตรชงน้ำ
+* สูตรชงเหล้า
+* สูตรทำขนม
+* สูตรอาหาร
+* สูตรทั่วไปอื่น ๆ
+
+เน้นการจัดการข้อมูลแบบ CRUD (Create, Read, Update, Delete)
+
+---
+
+# Tech Stack
+
+## Frontend
+
+* Vue 3
+* Quasar Framework
+* Pinia (State Management)
+* Vue Router
+
+## Backend Service
+
+* Firebase
+
+## Firebase Services
+
+* Firestore Database → เก็บข้อมูลสูตร
+* Firebase Authentication → Login ด้วย Google / Email
+* Firebase Hosting → Deploy เว็บ
+* Firebase Storage (optional) → เก็บรูปภาพสูตร
+
+---
+
+# Core Features
+
+## 1. Authentication
+
+* Login ด้วย Google
+* Login ด้วย Email/Password (optional)
+* Logout
+
+---
+
+## 2. Recipe Management (CRUD)
+
+### Create
+
+เพิ่มสูตรใหม่
+
+### Read
+
+แสดงรายการสูตรทั้งหมด
+
+### Update
+
+แก้ไขข้อมูลสูตร
+
+### Delete
+
+ลบสูตร
+
+---
+
+## 3. Recipe Data Structure
+
+### ข้อมูลหลักของสูตร
+
+* recipeName → ชื่อสูตร
+* category → ประเภทสูตร
+* ingredients → รายการส่วนประกอบ
+* quantity → ปริมาณ
+* unit → หน่วย
+* steps → วิธีทำ (optional)
+* note → หมายเหตุเพิ่มเติม (optional)
+* imageUrl → รูปภาพ (optional)
+* createdAt
+* updatedAt
+* createdBy
+
+---
+
+## Example Data
+
+```json
+{
+  "recipeName": "ชาไทยเย็น",
+  "category": "เครื่องดื่ม",
+  "ingredients": [
+    {
+      "name": "ชาไทย",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "name": "นมข้นหวาน",
+      "quantity": 20,
+      "unit": "ml"
+    }
+  ],
+  "steps": "ผสมทุกอย่างแล้วคนให้เข้ากัน",
+  "note": "เพิ่มหวานได้ตามต้องการ",
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp"
+}
+```
+
+---
+
+# Additional Features
+
+## Search
+
+ค้นหาจากชื่อสูตร
+
+## Filter
+
+กรองตามประเภท
+
+## Sort
+
+เรียงตามวันที่สร้าง / แก้ไขล่าสุด
+
+## Favorite (optional)
+
+ปักหมุดสูตรที่ใช้บ่อย
+
+## Export PDF (future)
+
+## Import / Export Excel (future)
+
+---
+
+# Recommended Folder Structure
+
+```text
+src/
+├── boot/
+│   └── firebase.ts
+│
+├── components/
+│   ├── RecipeCard.vue
+│   ├── RecipeForm.vue
+│   └── IngredientInput.vue
+│
+├── layouts/
+│   └── MainLayout.vue
+│
+├── pages/
+│   ├── LoginPage.vue
+│   ├── DashboardPage.vue
+│   ├── RecipeListPage.vue
+│   ├── RecipeDetailPage.vue
+│   └── RecipeEditPage.vue
+│
+├── stores/
+│   ├── auth.store.ts
+│   └── recipe.store.ts
+│
+├── services/
+│   └── recipe.service.ts
+│
+├── router/
+│   └── index.ts
+│
+├── types/
+│   └── recipe.ts
+│
+└── utils/
+```
+
+---
+
+# Development Priority
+
+## High Priority
+
+* Firebase Setup
+* Authentication
+* CRUD Recipe
+* Search / Filter
+* Validation
+* Responsive UI
+
+## Medium Priority
+
+* Image Upload
+* Favorite System
+* Category Management
+
+## Low Priority
+
+* Export PDF
+* Import Excel
+* Dashboard Analytics
+* Sharing Recipe
+
+---
+
+# Best Practice
+
+* แยก service layer ออกจาก page
+* ใช้ Pinia จัดการ state
+* ใช้ TypeScript
+* Validate form ทุกครั้ง
+* แยก reusable component
+* ออกแบบให้ scale ต่อได้
+* ใช้ Firebase Rules กันข้อมูลรั่ว
+
+---
+
+# Goal ของโปรเจกต์
+
+## MVP Version
+
+ระบบ CRUD ใช้งานได้จริง
+Deploy ได้
+ใช้งานผ่านมือถือได้
+
+## Production Ready
+
+มี analytics
+มี export report
+ต่อยอดเป็นระบบร้านจริงได้
+
+---
+
+# Recommendation
+
+โปรเจกต์นี้เหมาะมากสำหรับ
+
+* Portfolio
+* Senior Project
+* Internship Project
+* Startup MVP
+* ระบบใช้งานจริงในร้าน
+
+เพราะทำเร็ว
+ดู professional
+และต่อยอดได้ง่ายมาก
